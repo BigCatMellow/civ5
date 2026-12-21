@@ -62,7 +62,23 @@ def main():
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--install", type=Path, metavar="MODS")
     args = parser.parse_args()
-    builds = [bundle(m) for m in MODULES if (ROOT/"src"/(m+".lua")).is_file()]
+    builds = [bundle(m) for m in MODULES]
+    ids, offsets = set(), set()
+    for folder, files in builds:
+        manifest = ET.fromstring(next(data for f, data in files.items() if f.endswith(".modinfo")))
+        entry = manifest.find("./EntryPoints/EntryPoint")
+        if entry.get("type") != "InGameUIAddin":
+            raise ValueError(folder)
+        layout = ET.fromstring(files[entry.get("file")])
+        if Path(entry.get("file")).with_suffix(".lua").name not in files:
+            raise ValueError("Missing entry point script")
+        ids.add(manifest.get("id"))
+        offsets.add(layout.find("./Button[@ID='Toggle']").get("Offset"))
+        for node in manifest.findall("./Files/File"):
+            if hashlib.md5(files[node.text]).hexdigest().upper() != node.get("md5"):
+                raise ValueError(node.text)
+    if len(ids) != len(MODULES) or len(offsets) != len(MODULES):
+        raise ValueError("Conflicting mod IDs or button positions")
     archive = OUT / "StrategicSuite.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED) as z:
         for folder, files in builds:

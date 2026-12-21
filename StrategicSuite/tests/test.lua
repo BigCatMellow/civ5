@@ -45,6 +45,11 @@ local function setup(name)
         function p:IsImprovementPillaged() return self.farm end
         plots[i]=p
     end
+    function Map.PlotDirection(x,y,d)
+        local u=x+({1,1,0,-1,-1,0})[d+1]
+        local v=y+({0,-1,-1,0,1,1})[d+1]
+        if u>=0 and u<10 and v>=0 and v<10 then return Map.GetPlot(u,v) end
+    end
     function unit(id,owner,index)
         local u={id=id,owner=owner,p=plots[index],moves=90,hp=80}
         function u:GetOwner() return self.owner end
@@ -101,21 +106,29 @@ local function setup(name)
         function c:RegisterCallback(which,f) self[which]=f end
         return c
     end
-    local path="build/Strategic "..name.." (v 1)/Strategic"..name
-    local file=assert(io.open(path..".xml"))
-    local xml=file:read("*a")
-    file:close()
-    function controls(t,layout)
-        for id in layout:gmatch('ID="(%w+)"') do t[id]=control() end
+    function context(name)
+        local path="build/Strategic "..name.." (v 1)/Strategic"..name
+        local file=assert(io.open(path..".xml"))
+        local xml=file:read("*a")
+        file:close()
+        function controls(t,layout)
+            for id in layout:gmatch('ID="(%w+)"') do t[id]=control() end
+        end
+        local Controls={}
+        controls(Controls,xml)
+        local instances={}
+        local onUpdate
+        local ContextPtr={SetUpdate=function(_,f) onUpdate=f end,BuildInstanceForControl=function(_,kind,c)
+            local body=assert(xml:match('<Instance Name="'..kind..'">(.-)</Instance>'))
+            controls(c,body)
+            table.insert(instances,c)
+        end}
+        local chunk=assert(loadfile(path..".lua"))
+        setfenv(chunk,setmetatable({Controls=Controls, ContextPtr=ContextPtr},{__index=_G}))
+        chunk()
+        return Controls,instances,onUpdate
     end
-    Controls={}
-    controls(Controls,xml)
-    instances={}
-    ContextPtr={SetUpdate=function(_,f) tick=f end,BuildInstanceForControl=function(_,kind,c)
-        local body=assert(xml:match('<Instance Name="'..kind..'">(.-)</Instance>'))
-        controls(c,body)
-        table.insert(instances,c)
-    end}
+    Controls,instances,tick=context(name)
     function count()
         local n=0
         for _,c in ipairs(instances) do if not c.Anchor.hidden then n=n+1 end end
@@ -128,7 +141,6 @@ local function setup(name)
         tick(1)
         assert(count()==0 and Controls.Toggle.hidden)
     end
-    dofile(path..".lua")
     tick(.01)
 end
 
@@ -155,11 +167,6 @@ assert(count()==1)
 exitView()
 
 setup("Intelligence")
-function Map.PlotDirection(x,y,d)
-    local u=x+({1,1,0,-1,-1,0})[d+1]
-    local v=y+({0,-1,-1,0,1,1})[d+1]
-    if u>=0 and u<10 and v>=0 and v<10 then return Map.GetPlot(u,v) end
-end
 cycle()
 assert(count()==1 and instances[1].Text.text:find("FIRE"))
 enemy.hidden=true
@@ -315,3 +322,43 @@ cycle()
 tap(45)
 assert(count()==1 and Controls.Hint.text:find("local"))
 exitView()
+
+-- All five contexts share one event bus, as in a combined game.
+setup("Units")
+local contexts={{Controls,instances,tick}}
+for _,name in ipairs({"Intelligence","Empire","History","Planning"}) do
+    contexts[#contexts+1]={context(name)}
+end
+local function refresh()
+    for _,ctx in ipairs(contexts) do ctx[3](.5) end
+end
+refresh()
+for i,ctx in ipairs(contexts) do
+    assert(not ctx[1].Toggle.hidden)
+    if i>1 then ctx[1].Toggle[1]() end
+end
+refresh()
+assert(contexts[2][1].Title.text=="Targets" and contexts[3][1].Title.text=="Cities")
+assert(contexts[4][1].Title.text=="Last turn" and contexts[5][1].Title.text=="View plans")
+Events.ActivePlayerTurnEnd()
+Events.SerialEventUnitSetDamage(0,7,30,10)
+Events.ActivePlayerTurnStart()
+refresh()
+assert(contexts[4][1].Summary.text:find("1 observed"))
+contexts[5][1].Toggle[2]()
+refresh()
+assert(contexts[5][1].Tools.hidden and not contexts[4][1].Summary.hidden)
+cityScreen=true
+refresh()
+for _,ctx in ipairs(contexts) do
+    assert(ctx[1].Toggle.hidden)
+    for _,c in ipairs(ctx[2]) do assert(c.Anchor.hidden) end
+end
+cityScreen=false
+refresh()
+assert(not contexts[1][1].Toggle.hidden)
+sv=false
+Events.StrategicViewStateChanged()
+refresh()
+for _,ctx in ipairs(contexts) do assert(ctx[1].Toggle.hidden) end
+print("Five independent add-ins and combined UI passed")
