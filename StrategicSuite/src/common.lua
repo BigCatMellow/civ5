@@ -69,3 +69,27 @@ local function nearby(center,radius)
     end
     return list
 end
+
+-- Sample a dotted line and two wings in world space, leaving room for labels.
+local function arrow(a,b,red)
+    local x,y=a:GetX(),a:GetY()
+    local u,v=b:GetX(),b:GetY()
+    local d=Map.PlotDistance(x,y,u,v)
+    if d<1 or math.abs(x-u)>d or math.abs(y-v)>d then return end
+    local ax,ay,az=GridToWorld(x,y)
+    local bx,by,bz=GridToWorld(u,v)
+    local dx,dy=bx-ax,by-ay
+    local function dot(t,side)
+        local c=take("Trail")
+        c.Blue:SetHide(red)
+        c.Red:SetHide(not red)
+        c.Anchor:SetWorldPositionVal(ax+dx*t-dy*side,ay+dy*t+dx*side,az+(bz-az)*t)
+    end
+    local n=math.min(18,5*d)
+    local tip=1-.24/d
+    for i=1,n do dot(.18/d+(tip-.18/d)*i/n,0) end
+    for _,s in ipairs({-1,1}) do
+        dot(tip-.08/d,s*.07/d)
+        dot(tip-.16/d,s*.14/d)
+    end
+end

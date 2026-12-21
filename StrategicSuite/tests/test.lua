@@ -213,3 +213,38 @@ c.block=true
 tick(1)
 assert(instances[1].Text.text:find("BLOCKADE"))
 exitView()
+
+setup("History")
+Events.ActivePlayerTurnStart()
+Events.ActivePlayerTurnEnd()
+enemy.p=plots[45]
+GameEvents.UnitSetXY(1,8,5,4)
+Events.SerialEventUnitSetDamage(1,8,40,20)
+Events.SerialEventUnitSetDamage(1,8,100,40)
+enemy.hidden=true
+Events.SerialEventUnitSetDamage(1,8,60,10)
+Events.RunCombatSim(1,8,0,0,100,0,7,0,20,100,false,5,4,4,4)
+enemy.hidden=false
+Events.RunCombatSim(1,8,0,0,100,0,7,0,20,100,false,5,4,4,4)
+turn=21
+Events.ActivePlayerTurnStart()
+cycle()
+assert(Controls.Summary.text:find("4 observed"))
+local found=false
+for _,c in ipairs(instances) do
+    if c.Text and c.Text.text:find("Lost %-80") then found=true end
+end
+assert(found)
+cycle()
+assert(count()==0)
+Events.SerialEventUnitSetDamage(0,7,35,15)
+tick(.1)
+assert(count()==1)
+cycle()
+assert(Controls.Summary.text:find("Enemy"))
+tick(1.2)
+assert(Controls.Summary.text:find("Hit"))
+Events.GameplaySetActivePlayer()
+tick(.1)
+assert(count()==0)
+exitView()

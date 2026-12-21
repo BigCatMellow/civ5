@@ -11,6 +11,14 @@
       </Box>
     </WorldAnchor>
   </Instance>
+  <Instance Name="Trail">
+    <WorldAnchor ID="Anchor">
+      <Box ID="Dot" Anchor="C,C" Size="5,5" Color="14.24.32.230" ConsumeMouse="0">
+        <Box ID="Blue" Anchor="C,C" Size="3,3" Color="117.224.252.255" ConsumeMouse="0"/>
+        <Box ID="Red" Anchor="C,C" Size="3,3" Color="255.129.83.255" ConsumeMouse="0"/>
+      </Box>
+    </WorldAnchor>
+  </Instance>
   <!--extra-->
   <Container ID="Pool" ConsumeMouse="0"/>
 </Context>
