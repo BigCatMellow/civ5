@@ -1,8 +1,12 @@
 # Project brief
 
-**Objective.** Map out an original, turn-based civilization game for people who want a readable strategic map and a world that visibly develops. Keep movement and combat legible from the first prototype.
+## Objective
 
-**Checked.** The target repository began empty. The separate Strategic Motion experiment used simulated Civilization V events. It supplies no engine or rendering proof for this project. The design uses the [MAPSL bootstrap method](https://github.com/BigCatMellow/MAPSL/blob/main/playbook/PROJECT_BOOTSTRAP.md).
+Map out an original, turn-based civilization game for people who want a readable strategic map and a world that visibly develops. Keep movement and combat legible from the first prototype.
+
+## Current reality
+
+The target repository began empty. The separate Strategic Motion experiment used simulated Civilization V events. It supplies no engine or rendering proof for this project. The design uses the [MAPSL bootstrap method](https://github.com/BigCatMellow/MAPSL/blob/main/playbook/PROJECT_BOOTSTRAP.md).
 
 **Planning is complete when** a new reader can find the player experience, trace the systems to one decision, play it on paper and check the outcomes. Verify with the [scenario](../docs/crossing.md), [checks](../tests/check.py) and a readback of the published files.
 
