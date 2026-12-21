@@ -1,0 +1,12 @@
+<Context>
+  <Instance Name="Spark">
+    <WorldAnchor ID="Anchor">
+      <Box ID="Edge" Anchor="C,C" Size="7,7" Color="46.30.20.200" ConsumeMouse="0">
+        <Box ID="Gold" Anchor="C,C" Size="5,5" Color="255.217.121.255" ConsumeMouse="0"/>
+        <Box ID="Fire" Anchor="C,C" Size="5,5" Color="255.111.48.255" ConsumeMouse="0"/>
+        <Box Anchor="C,C" Size="3,3" Color="255.248.213.255" ConsumeMouse="0"/>
+      </Box>
+    </WorldAnchor>
+  </Instance>
+  <Container ID="Pool" ConsumeMouse="0"/>
+</Context>
