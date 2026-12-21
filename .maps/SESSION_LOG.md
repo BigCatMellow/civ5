@@ -18,3 +18,7 @@ Append-only save points (`maps save`). Newest at the bottom. `maps resume` shows
 - Did: Strategic Motion v2 installed alongside v1. Clean export passed mock Lua checks, manifest verification, source audit and repo checks.
 - Next: Verify Ctrl+Shift marker and effects in a fresh BNW game
 - Task: TASK-0003 (log: .maps/tasks/TASK-0003.md)
+## 2026-12-20 21:14 — codex (unbound)
+- Did: Built and installed the five independent Strategic View companions. Clean export passed individual and combined simulations, package checks and Motion v2 regression.
+- Next: Playtest the five companion controls together in Brave New World.
+- Task: TASK-0004 (log: .maps/tasks/TASK-0004.md)

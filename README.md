@@ -1,6 +1,6 @@
 # A civilization you can read on the map
 
-**Playing Civilization V?** [Strategic Motion v2](StrategicMotion/README.md) is the installable Strategic View mod. See the [mod research and playtest plan](mods/README.md) for the next experiments.
+**Playing Civilization V?** The [Strategic View companions](StrategicSuite/README.md) add unit badges, tactical overlays, empire information, battle history and planning tools. [Strategic Motion v2](StrategicMotion/README.md) adds movement and combat effects. All six can be enabled independently. See the [research and playtest notes](mods/README.md) for design background.
 
 An original turn-based strategy game concept for players who like building a country as much as commanding an army. The illustrated hex map is the entire play space. The working repository name is **civ5**. This is an early design, separate from the Strategic Motion mod for Civilization V.
 

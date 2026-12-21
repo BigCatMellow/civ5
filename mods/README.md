@@ -2,7 +2,7 @@
 
 **Recommendation.** Start with movement and combat in a single-player Brave New World UI add-in. Build one reliable way to place an effect on a hex. Reuse it for unit status and tactical overlays. Keep the [standalone game design](../docs/design.md) independent.
 
-**Current build** — [Strategic Motion v2](../StrategicMotion/README.md) includes queued movement, contact and damage effects, and a temporary selected-unit readout. This folder preserves the v1 research and probes for comparison.
+**Current builds** — [Strategic Motion v2](../StrategicMotion/README.md) covers movement and combat. The [five companions](../StrategicSuite/README.md) cover the remaining overlay modules. This folder preserves the initial research and v1 probes for comparison.
 
 ## What the installed game supports
 
