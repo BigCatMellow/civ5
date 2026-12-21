@@ -1,0 +1,16 @@
+<Context>
+  <Button ID="Toggle" Anchor="C,T" Offset="@OFFSET@,40" Size="96,24" Hidden="1">
+    <Box Anchor="C,C" Size="96,24" Color="13.27.36.237" ConsumeMouse="0"/>
+    <Box ID="Line" Anchor="C,B" Size="94,2" Color="233.187.100.255" ConsumeMouse="0"/>
+    <Label ID="Title" Anchor="C,C" Font="TwCenMT18" FontStyle="Shadow" ConsumeMouse="0"/>
+  </Button>
+  <Instance Name="Mark">
+    <WorldAnchor ID="Anchor">
+      <Box ID="Plate" Anchor="C,C" Size="50,18" Color="14.29.37.225" ConsumeMouse="0">
+        <Label ID="Text" Anchor="C,C" Font="TwCenMT16" FontStyle="Shadow" ConsumeMouse="0"/>
+      </Box>
+    </WorldAnchor>
+  </Instance>
+  <!--extra-->
+  <Container ID="Pool" ConsumeMouse="0"/>
+</Context>

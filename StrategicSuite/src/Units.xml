@@ -1,0 +1,16 @@
+  <Instance Name="Badge">
+    <WorldAnchor ID="Anchor">
+      <Box ID="BadgeBody" Anchor="C,C" Size="42,11" Color="9.20.29.224" ConsumeMouse="0">
+        <Box ID="Healthy" Anchor="L,T" Offset="2,2" Size="38,3" Color="112.215.163.255" ConsumeMouse="0"/>
+        <Box ID="Hurt" Anchor="L,T" Offset="2,2" Size="38,3" Color="255.197.93.255" ConsumeMouse="0"/>
+        <Box ID="Critical" Anchor="L,T" Offset="2,2" Size="38,3" Color="244.95.81.255" ConsumeMouse="0"/>
+        <Box ID="Pip1" Anchor="L,T" Offset="2,7" Size="5,2" Color="163.222.255.255" ConsumeMouse="0"/>
+        <Box ID="Pip2" Anchor="L,T" Offset="8,7" Size="5,2" Color="163.222.255.255" ConsumeMouse="0"/>
+        <Box ID="Pip3" Anchor="L,T" Offset="14,7" Size="5,2" Color="163.222.255.255" ConsumeMouse="0"/>
+        <Box ID="Pip4" Anchor="L,T" Offset="20,7" Size="5,2" Color="163.222.255.255" ConsumeMouse="0"/>
+        <Box ID="Pip5" Anchor="L,T" Offset="26,7" Size="5,2" Color="163.222.255.255" ConsumeMouse="0"/>
+        <Box ID="Pip6" Anchor="L,T" Offset="32,7" Size="5,2" Color="163.222.255.255" ConsumeMouse="0"/>
+        <Label ID="Rank" Anchor="C,C" Offset="0,-8" Font="TwCenMT16" FontStyle="Shadow" ConsumeMouse="0"/>
+      </Box>
+    </WorldAnchor>
+  </Instance>
