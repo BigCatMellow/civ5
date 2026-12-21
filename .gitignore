@@ -1,0 +1,12 @@
+.maps/state/
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.pyc
+build/
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
