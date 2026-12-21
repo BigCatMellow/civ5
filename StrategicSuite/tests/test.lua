@@ -152,3 +152,64 @@ selected.cargo=true
 tick(.5)
 assert(count()==1)
 exitView()
+
+setup("Intelligence")
+function Map.PlotDirection(x,y,d)
+    local u=x+({1,1,0,-1,-1,0})[d+1]
+    local v=y+({0,-1,-1,0,1,1})[d+1]
+    if u>=0 and u<10 and v>=0 and v<10 then return Map.GetPlot(u,v) end
+end
+cycle()
+assert(count()==1 and instances[1].Text.text:find("FIRE"))
+enemy.hidden=true
+tick(1)
+assert(count()==0)
+cycle()
+assert(count()==0)
+enemy.hidden=false
+tick(1)
+assert(count()>1 and instances[1].Text.text:find("R"))
+enemy.p.fog=true
+tick(1)
+assert(count()==0)
+enemy.p.fog=false
+plots[44].def=25
+cycle()
+assert(count()==19 and instances[1].Text.text=="+25%")
+Controls.Toggle[2]()
+assert(count()==0)
+exitView()
+
+setup("Empire")
+local c={}
+function c:Plot() return plots[44] end
+function c:IsCapital() return false end
+function c:IsBlockaded() return self.block end
+function c:FoodDifferenceTimes100() return 150 end
+function c:GetFoodTurnsLeft() return 4 end
+function c:IsFoodProduction() return false end
+function c:IsProduction() return true end
+function c:IsProductionProcess() return false end
+function c:GetCurrentProductionDifferenceTimes100() return 500 end
+function c:GetProductionTurnsLeft() return 2 end
+function c:GetNumCityPlots() return 1 end
+function c:GetCityIndexPlot() return plots[44] end
+Players[0].IsCapitalConnectedToCity=function() return false end
+cities[1]=c
+cycle()
+assert(count()==1 and instances[1].Text.text=="G 4  P 2 !")
+plots[25].road=true
+plots[25].owner=0
+plots[26].farm=true
+plots[26].owner=1
+cycle()
+assert(count()==1 and instances[1].Text.text:find("ROAD"))
+plots[25].fog=true
+tick(1)
+assert(count()==0)
+cycle()
+assert(count()==1 and instances[1].Text.text:find("ISOLATED"))
+c.block=true
+tick(1)
+assert(instances[1].Text.text:find("BLOCKADE"))
+exitView()

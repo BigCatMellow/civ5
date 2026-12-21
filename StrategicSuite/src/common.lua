@@ -46,3 +46,26 @@ local function over()
     local x,y=UI.GetMouseOverHex()
     if x and y and x>=0 and y>=0 then return Map.GetPlot(x,y) end
 end
+
+-- Breadth-first rings follow the game map's actual neighbors, including wraps.
+local function nearby(center,radius)
+    if not center then return {} end
+    local list={center}
+    local seen={[center:GetPlotIndex()]=true}
+    local first=1
+    for ring=1,radius do
+        local last=#list
+        for i=first,last do
+            local p=list[i]
+            for direction=0,5 do
+                local q=Map.PlotDirection(p:GetX(),p:GetY(),direction)
+                if q and not seen[q:GetPlotIndex()] then
+                    list[#list+1]=q
+                    seen[q:GetPlotIndex()]=true
+                end
+            end
+        end
+        first=last+1
+    end
+    return list
+end
