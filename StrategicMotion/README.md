@@ -2,7 +2,7 @@
 
 A single-player UI add-in for Civilization V with Brave New World on Windows. It draws short-lived effects over Strategic View. All movement, damage and turn rules stay with the game.
 
-**Status** — packaged and tested with simulated events under Civ V's Lua 5.1 runtime. Live rendering, input handling, mod discovery and Quick Combat behavior still need a game test.
+**First playtest passed.** The player reported that v2 appeared to work in game. The Lua simulation tests also passed. The [live test record](../mods/README.md#first-live-test) tracks which settings and edge cases still need confirmation.
 
 ## Try it
 

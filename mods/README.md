@@ -58,12 +58,14 @@ The hidden-unit cases establish what happens **if** the engine supplies those ev
 
 ## First live test
 
-1. Use a fresh modded single-player game with only the test add-in active. Show short-lived on-screen counters for view changes, movement, combat argument count and unit/city damage. Avoid raw coordinates and hidden identities. This works as a test design even with file logging disabled.
-2. Place a fixed marker at a friendly city and another at a nearby unit. Pan, zoom and toggle F10. Verify alignment and that normal selection clicks pass through. If anchors fail, test a single hex highlight independently before building more animation.
+**Initial result for v2 ([e90a465](https://github.com/BigCatMellow/civ5/commit/e90a465))** — the player reported a successful first run. No issues were reported. The specific settings and scenarios exercised are unknown, so individual rows remain open.
+
+1. For follow-up checks, use a fresh modded single-player game with only v2 active. Hold Ctrl+Shift in Strategic View to read Steps, Contacts and Damage. Contacts counts confirmed endpoints. Damage includes accepted unit and city reports.
+2. Select a friendly unit and hold Ctrl+Shift. Pan, zoom and toggle F10. Verify that the health readout stays aligned, disappears in normal view and allows selection clicks to pass through.
 3. Repeat the same move, melee attack, ranged attack and city bombardment with Quick Movement and Quick Combat independently off and on. Record each combination below. If combat callbacks disappear, retain the damage effect and omit direction. If both disappear, investigate a visible health delta on the selected unit.
 4. Check a newly created unit, a destroyed unit, a fog boundary, a hidden submarine, a wrapped edge, two attacks on the same tile, save/reload and a view switch mid-effect. No ghost markers, leaked positions or input blocking. Compare normal view and the same turn without the mod.
 
-| Quick Movement | Quick Combat | Movement order | Combat arguments | Damage fallback | Alignment and cleanup |
+| Quick Movement | Quick Combat | Movement order | Contacts | Damage fallback | Alignment and cleanup |
 | --- | --- | --- | --- | --- | --- |
 | Off | Off | Pending | Pending | Pending | Pending |
 | Off | On | Pending | Pending | Pending | Pending |
