@@ -88,3 +88,87 @@ tick(.1)
 expect(0)
 sv=true
 reset()
+
+local enemy = Map.GetPlot(3,1)
+local hidden=false
+function enemy:IsInvisible(team,debug)
+    assert(team==0 and not debug)
+    return hidden
+end
+Players[1]={GetUnitByID=function(_,id) if id==8 then return enemy end end}
+local combat = Events.RunCombatSim
+local hurt = Events.SerialEventUnitSetDamage
+local function attack()
+    combat(0,7,0,0,100,1,8,0,20,100,false,1,1,3,1)
+end
+hidden=true
+attack()
+hurt(1,8,20,0)
+tick(.05)
+expect(0)
+combat(1,8,0,0,100,0,7,0,20,100,false,3,1,1,1)
+tick(.05)
+expect(10) -- victim only
+reset()
+hidden=false
+attack()
+hurt(1,8,20,0)
+tick(.05)
+expect(3)
+tick(.17)
+expect(14) -- one burst and four trailing particles
+hidden=true
+tick(.01)
+expect(0)
+reset()
+hidden=false
+attack()
+hidden=true
+tick(.01)
+expect(0)
+hidden=false
+tick(.22)
+expect(0)
+
+reset()
+hurt(0,7,10,20)
+hurt(1,999,30,10)
+combat(0,7,0,0,100,1,8,0,20,100)
+combat(0,7,0,0,100,1,8,0,20,100,false,1,1,4,1)
+tick(.01)
+expect(0)
+hurt(1,8,20,10)
+hurt(1,8,20,10)
+attack() -- damage before combat
+hurt(1,8,35,20)
+tick(.01)
+expect(10)
+tick(.11)
+expect(20)
+Events.SerialEventCitySetDamage(0,9,25,0)
+tick(.01)
+expect(30)
+reset()
+enemy=Map.GetPlot(2,1)
+function enemy:IsInvisible() return false end
+combat(0,7,0,0,100,1,8,0,20,100,false,1,1,2,1)
+tick(.05)
+expect(3)
+tick(.11)
+expect(10)
+Events.GameplaySetActivePlayer()
+expect(0)
+enemy=Map.GetPlot(6,1)
+hurt(1,8,20,0)
+tick(.1)
+expect(0)
+sv=false
+hurt(0,7,30,20)
+Events.SerialEventCitySetDamage(0,1,50,40)
+tick(.1)
+expect(0)
+sv=true
+for i=1,100 do hurt(0,7,i,i-1) end
+assert(#instances==96)
+tick(1)
+expect(0)
