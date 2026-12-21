@@ -86,9 +86,10 @@ local function setup(name)
     UI={GetHeadSelectedUnit=function() return selected end,IsCityScreenUp=function() return cityScreen end,
         GetMouseOverHex=function() return plots[hover].x,plots[hover].y end}
     ctrl=false
-    UIManager={GetControl=function() return ctrl end}
+    UIManager={GetControl=function() return ctrl end, GetShift=function() return false end, GetAlt=function() return false end}
     local function control()
         local c={}
+        function c:GetText() return self.text or '' end
         function c:SetText(t) self.text=t end
         function c:SetHide(h) self.hidden=h end
         function c:SetSizeVal(w,h) self.w=w self.h=h end
@@ -247,4 +248,70 @@ assert(Controls.Summary.text:find("Hit"))
 Events.GameplaySetActivePlayer()
 tick(.1)
 assert(count()==0)
+exitView()
+
+local saved={}
+Modding={OpenSaveData=function()
+    return {GetValue=function(k) return saved[k] end,SetValue=function(k,v) saved[k]=v end}
+end}
+setup("Planning")
+local function tap(n)
+    hover=n
+    ctrl=true
+    tick(.01)
+    tick(.01)
+    ctrl=false
+    tick(.01)
+end
+cycle()
+assert(count()==0 and Controls.Field.hidden)
+cycle()
+assert(not Controls.Field.hidden)
+Controls.Caption:SetText("H|ill;[A]")
+plots[49].unknown=true
+tap(49)
+assert(count()==0)
+tap(45)
+assert(count()==1 and instances[1].Text.text=="HillA")
+cycle()
+tap(47)
+cycle()
+tap(42)
+assert(count()==3)
+cycle()
+tap(44)
+tap(46)
+assert(count()>10 and Controls.Field.hidden)
+Controls.Finish[1]()
+tick(.1)
+local old=count()
+cycle()
+tap(44)
+tap(34)
+assert(count()>old)
+Controls.Undo[1]()
+tick(.1)
+assert(count()==old)
+cycle()
+tap(44)
+tap(43)
+cycle()
+tap(43)
+assert(count()==old)
+exitView()
+setup("Planning")
+cycle()
+assert(count()==old)
+current=1
+Players[1].Units=function() return iter({}) end
+Events.GameplaySetActivePlayer()
+tick(.01)
+assert(count()==0 and Controls.Caption:GetText()=="")
+exitView()
+Modding=nil
+setup("Planning")
+cycle()
+cycle()
+tap(45)
+assert(count()==1 and Controls.Hint.text:find("local"))
 exitView()

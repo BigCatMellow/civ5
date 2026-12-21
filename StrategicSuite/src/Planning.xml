@@ -1,0 +1,12 @@
+  <Box ID="Tools" Anchor="C,T" Offset="0,130" Size="472,32" Color="13.27.36.240" Hidden="1" ConsumeMouse="0">
+    <Label ID="Hint" Anchor="L,C" Offset="8,0" Font="TwCenMT16" FontStyle="Shadow" ConsumeMouse="0"/>
+    <Box ID="Field" Anchor="R,C" Offset="118,0" Size="124,23" Color="35.56.69.255" ConsumeMouse="0">
+      <EditBox ID="Caption" Anchor="C,C" Size="118,21" EditMode="0" MaxLength="14" Font="TwCenMT16"/>
+    </Box>
+    <Button ID="Finish" Anchor="R,C" Offset="62,0" Size="52,24" ToolTip="Finish this line and start a new one.">
+      <Label Anchor="C,C" String="End" Font="TwCenMT16" FontStyle="Shadow" ConsumeMouse="0"/>
+    </Button>
+    <Button ID="Undo" Anchor="R,C" Offset="6,0" Size="52,24" ToolTip="Undo the latest change.">
+      <Label Anchor="C,C" String="Undo" Font="TwCenMT16" FontStyle="Shadow" ConsumeMouse="0"/>
+    </Button>
+  </Box>
