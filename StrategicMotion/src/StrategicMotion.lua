@@ -1,6 +1,8 @@
 -- Strategic Motion. All timing is in seconds of UI time.
 local dots, positions, paths = {}, {}, {}
 local hits = {}
+local stats = {moves=0,contacts=0,damage=0}
+local showing,nextRefresh = false,0
 local STEP = 0.265
 local clock, cursor = 0, 0
 local function visible(p)
@@ -30,6 +32,7 @@ end
 
 local function playStep(path)
     local step = table.remove(path,1)
+    stats.moves = stats.moves+1
     local start,finish = point(step[1]), point(step[2])
     for i=0,4 do
         spark(start,finish,i*0.021,0.18,false)
@@ -49,8 +52,38 @@ local function advancePaths()
     end
 end
 
+-- Hold Ctrl+Shift to verify the add-in and anchor placement without enabling logs.
+-- Counters describe accepted effects only. No off-map orders or enemy IDs.
+local function inspect()
+    local show = UIManager:GetControl() and UIManager:GetShift() and InStrategicView()
+    if not show then
+        if showing then
+            Controls.Status:SetHide(true)
+            Controls.Pin:SetHide(true)
+            showing = false
+        end
+        return
+    end
+    if showing and clock<nextRefresh then return end
+    showing,nextRefresh = true,clock+.12
+    Controls.Status:SetText(string.format("Strategic Motion v2    Steps %d    Contacts %d    Damage %d",
+        stats.moves,stats.contacts,stats.damage))
+    Controls.Status:SetHide(false)
+    local unit = UI.GetHeadSelectedUnit()
+    if not unit or unit:GetOwner()~=Game.GetActivePlayer() or not visible(unit:GetPlot()) then
+        Controls.Pin:SetHide(true)
+        return
+    end
+    local hex = ToHexFromGrid(Vector2(unit:GetX(),unit:GetY()))
+    Controls.Pin:SetWorldPosition(HexToWorld(hex))
+    Controls.Readout:SetText(string.format("%d/%d HP   %.1f MP",
+        unit:GetCurrHitPoints(),unit:GetMaxHitPoints(),unit:MovesLeft()/GameDefines.MOVE_DENOMINATOR))
+    Controls.Pin:SetHide(false)
+end
+
 local function update(dt)
     clock = clock + dt
+    inspect()
     advancePaths()
     for key,hit in pairs(hits) do
         if clock-hit.time>0.42 then hits[key]=nil end
@@ -76,6 +109,10 @@ ContextPtr:SetUpdate(update)
 
 local function reset()
     positions,paths,hits = {},{},{}
+    stats = {moves=0,contacts=0,damage=0}
+    showing = false
+    Controls.Status:SetHide(true)
+    Controls.Pin:SetHide(true)
     for _,s in ipairs(dots) do
         s.start,s.guard = nil,nil
         s.Anchor:SetHide(true)
@@ -200,13 +237,17 @@ Events.RunCombatSim.Add(function(ap,au,ad,af,am,dp,du,dd,df,dm,cont,ax,ay,bx,by)
     local target = observe(dp,du,false,bx,by)
     if not target then return end
     local source = ax and ay and observe(ap,au,false,ax,ay)
+    if source then stats.contacts = stats.contacts+1 end
     hit(target,df,source)
 end)
 
 local function damage(owner,id,amount,previous,city)
     if not InStrategicView() or not amount or not previous or amount<=previous then return end
     local target = observe(owner,id,city)
-    if target then hit(target,amount,nil) end
+    if target then
+        stats.damage = stats.damage+1
+        hit(target,amount,nil)
+    end
 end
 Events.SerialEventUnitSetDamage.Add(function(a,b,c,d) damage(a,b,c,d,false) end)
 Events.SerialEventCitySetDamage.Add(function(a,b,c,d) damage(a,b,c,d,true) end)

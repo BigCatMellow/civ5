@@ -1,5 +1,7 @@
 # A civilization you can read on the map
 
+**Playing Civilization V?** [Strategic Motion v2](StrategicMotion/README.md) is the installable Strategic View mod. See the [mod research and playtest plan](mods/README.md) for the next experiments.
+
 An original turn-based strategy game concept for players who like building a country as much as commanding an army. The illustrated hex map is the entire play space. The working repository name is **civ5**. This is an early design, separate from the Strategic Motion mod for Civilization V.
 
 > Two roads feed a frontier town. The short road crosses a bridge. The long road climbs a ridge. An enemy column is one turn from the bridge. Do you defend it, send the grain over the ridge, or withdraw the garrison to save food?

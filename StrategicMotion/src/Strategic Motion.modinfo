@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mod id="8f655099-8d73-4218-905e-fac91ebf43df" version="2">
+  <Properties>
+    <Name>Strategic Motion</Name>
+    <Teaser>Movement and combat in Strategic View</Teaser>
+    <Description>Unit trails and combat effects. Hold Ctrl+Shift in Strategic View for selected unit status.</Description>
+    <Authors>Codex</Authors>
+    <AffectsSavedGames>0</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>0</SupportsMultiplayer>
+    <SupportsHotSeat>0</SupportsHotSeat>
+    <SupportsMac>0</SupportsMac>
+  </Properties>
+  <Dependencies />
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="0176D485C719F5526CE75D48349649F9" import="0">StrategicMotion.lua</File>
+    <File md5="A327E4BE1A09FFFCDB6B2821710F7CBF" import="0">StrategicMotion.xml</File>
+  </Files>
+  <EntryPoints>
+    <EntryPoint type="InGameUIAddin" file="StrategicMotion.xml">
+      <Name>Strategic Motion</Name>
+      <Description>Strategic View effects</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

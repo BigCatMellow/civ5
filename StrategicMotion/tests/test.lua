@@ -19,7 +19,23 @@ function unit:GetPlot() return self end
 Players={[0]={Units=function() local u=unit return function() local v=u u=nil return v end end,
     GetUnitByID=function() return unit end, GetCityByID=function() return Map.GetPlot(3,1) end}}
 local instances={}
-Controls={}
+local held = false
+UIManager={GetControl=function() return held end,GetShift=function() return held end}
+local function control()
+    return {SetHide=function(self,h) self.hidden=h end,
+            SetText=function(self,t) self.text=t end,
+            SetWorldPosition=function(self,p) self.pos=p end}
+end
+Controls={Status=control(),Pin=control(),Readout=control()}
+UI={GetHeadSelectedUnit=function() return unit end}
+GameDefines={MOVE_DENOMINATOR=60}
+function unit:GetOwner() return 0 end
+function unit:GetCurrHitPoints() return 74 end
+function unit:GetMaxHitPoints() return 100 end
+function unit:MovesLeft() return 90 end
+function Vector2(x,y) return {x=x,y=y} end
+function ToHexFromGrid(v) return v end
+function HexToWorld(v) return v end
 ContextPtr={}
 function ContextPtr:SetUpdate(fn) tick=fn end
 function ContextPtr:BuildInstanceForControl(name,s)
@@ -172,3 +188,21 @@ for i=1,100 do hurt(0,7,i,i-1) end
 assert(#instances==96)
 tick(1)
 expect(0)
+
+reset()
+held=true
+tick(.01)
+assert(not Controls.Status.hidden and not Controls.Pin.hidden)
+assert(Controls.Pin.pos.x==1 and Controls.Readout.text=="74/100 HP   1.5 MP")
+assert(Controls.Status.text:find("Steps 0"))
+move(0,7,2,1)
+tick(.15)
+assert(Controls.Status.text:find("Steps 1"))
+held=false
+tick(.01)
+assert(Controls.Status.hidden and Controls.Pin.hidden)
+reset()
+sv=false
+held=true
+tick(.1)
+assert(Controls.Status.hidden and Controls.Pin.hidden)

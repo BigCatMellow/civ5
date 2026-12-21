@@ -9,4 +9,8 @@
     </WorldAnchor>
   </Instance>
   <Container ID="Pool" ConsumeMouse="0"/>
+  <Label ID="Status" Anchor="C,T" Offset="0,76" Font="TwCenMT20" FontStyle="Shadow" Hidden="1" ConsumeMouse="0"/>
+  <WorldAnchor ID="Pin" Hidden="1">
+    <Label ID="Readout" Anchor="C,C" Offset="0,-36" Font="TwCenMT20" FontStyle="Shadow" ConsumeMouse="0"/>
+  </WorldAnchor>
 </Context>
